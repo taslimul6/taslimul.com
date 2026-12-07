@@ -39,6 +39,18 @@ export const profile = {
   cvUrl: "https://drive.google.com/file/d/1woM1P4YM7rihNG773P-baKtx9OigfStE/view?usp=sharing", // CV on Google Drive (opens in a new tab)
 };
 
+/**
+ * Intro video shown right under the hero.
+ * The file is a web-compressed copy kept in public/videos (the original is on Google Drive).
+ */
+export const introVideo = {
+  title: "Meet the dev behind the code.",
+  description: "A one-minute hello: who I am, how I work, and what I can build for you.",
+  src: "/videos/intro.mp4",
+  poster: "/images/intro-poster.jpg",
+  duration: "1:20",
+};
+
 export const navLinks: NavLink[] = [
   { label: "work", href: "#work" },
   { label: "services", href: "#services" },

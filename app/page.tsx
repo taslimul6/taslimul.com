@@ -5,6 +5,7 @@ import {
   Experience,
   GitHub,
   Hero,
+  Intro,
   Metrics,
   Projects,
   Services,
@@ -42,6 +43,7 @@ export default function HomePage() {
       <Navbar />
       <main id="top">
         <Hero />
+        <Intro />
         <StackMarquee />
         <Metrics />
         {visible.map(({ key, Component }, i) => (

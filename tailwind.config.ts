@@ -28,6 +28,7 @@ const config: Config = {
         volt: "#2B4BFF", // primary brand accent (electric blue)
         lime: "#C6F432", // highlight accent (signal lime)
         term: "#0F1214", // terminal / video thumbnail background
+        navy: "#1A3351", // intro video backdrop (matches the headshot's studio background)
       },
       fontFamily: {
         // CSS variables are injected by next/font in app/layout.tsx

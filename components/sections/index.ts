@@ -1,5 +1,6 @@
 /** All page sections, in page order. */
 export { Hero } from "./hero/Hero";
+export { Intro } from "./intro/Intro";
 export { StackMarquee } from "./StackMarquee";
 export { Metrics } from "./Metrics";
 export { Projects } from "./projects/Projects";
