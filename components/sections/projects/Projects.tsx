@@ -8,7 +8,7 @@ import { CompactProjectCard, FeaturedProjectCard } from "./ProjectCard";
  * - the rest as compact cards: a 3-column grid on desktop, 2 on tablet,
  *   and a horizontal swipe row on phones so the page doesn't get endlessly long.
  */
-export function Projects() {
+export function Projects({ index = "01" }: { index?: string }) {
   const featured = projects.find((p) => p.featured) ?? projects[0];
   const others = projects.filter((p) => p !== featured);
 
@@ -16,7 +16,7 @@ export function Projects() {
     <section id="work" className="scroll-mt-16">
       <Container className="py-20 sm:py-28">
         <SectionHeader
-          index="01"
+          index={index}
           path="projects"
           title="Selected builds"
           action={

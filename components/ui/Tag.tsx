@@ -5,8 +5,8 @@ type Tone = "outline" | "lime" | "white";
 
 const tones: Record<Tone, string> = {
   outline: "border border-ink",
-  lime: "bg-lime text-ink",
-  white: "bg-white text-ink",
+  lime: "bg-lime text-night",
+  white: "bg-white text-night",
 };
 
 /** Small monospace label — used for tech stack pills, badges and video types. */

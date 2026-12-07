@@ -42,12 +42,12 @@ function VideoCard({ video, delay }: { video: Video; delay: number }) {
 }
 
 /** Latest YouTube videos in a 3-column grid. */
-export function YouTube() {
+export function YouTube({ index = "04" }: { index?: string }) {
   return (
     <section id="youtube" className="scroll-mt-16 border-y border-rule bg-panel">
       <Container className="py-20 sm:py-28">
         <SectionHeader
-          index="04"
+          index={index}
           path="broadcast"
           title="Learn with me on YouTube"
           action={

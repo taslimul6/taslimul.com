@@ -5,7 +5,7 @@ import { LiveClock } from "./LiveClock";
 /** Thin black bar at the very top: availability status + live local time. */
 export function StatusBar() {
   return (
-    <div className="bg-ink font-mono text-[11px] tracking-wide text-paper/80">
+    <div className="bg-night font-mono text-[11px] tracking-wide text-chalk/80">
       <Container className="flex h-8 items-center justify-between gap-4">
         <span className="flex items-center gap-2">
           {/* Pulsing dot: the ::before ring is animated with Tailwind's `animate-ping` keyframes */}

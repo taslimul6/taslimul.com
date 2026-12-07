@@ -14,6 +14,7 @@ import type {
   Service,
   SocialLink,
   TerminalLine,
+  Testimonial,
   Video,
 } from "./types";
 
@@ -77,8 +78,8 @@ export const techStack = [
   "Stripe",
   "Docker",
   "Vercel",
-  "Shopify",
-  "WordPress",
+  "Mongoose",
+  "Better Auth",
 ];
 
 export const metrics: Metric[] = [
@@ -272,6 +273,27 @@ export const jobs: Job[] = [
     badgeStyle: "outline",
   },
 ];
+
+/** Your GitHub account, used by the live "GitHub activity" section. */
+export const github = {
+  username: "taslimul6",
+  url: "https://github.com/taslimul6",
+};
+
+/**
+ * Client reviews. The Testimonials section stays hidden while this list is empty.
+ * Only add real reviews, copied word for word (e.g. from Fiverr). Example:
+ *
+ * {
+ *   quote: "Delivered ahead of schedule and the site is noticeably faster.",
+ *   name: "Jane Doe",
+ *   role: "Founder, Acme Co.",
+ *   source: "Fiverr",
+ *   url: "https://www.fiverr.com/...",
+ *   rating: 5,
+ * },
+ */
+export const testimonials: Testimonial[] = [];
 
 export const youtube = {
   handle: "@Taslimul6",

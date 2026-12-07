@@ -72,7 +72,7 @@ export function ScrambleText({ words, interval = 2800 }: ScrambleTextProps) {
   return (
     <span className="relative inline-block">
       {/* Lime highlighter stroke behind the word */}
-      <span className="absolute inset-x-0 bottom-1 h-3 bg-lime sm:bottom-2 sm:h-5" aria-hidden="true" />
+      <span className="absolute inset-x-0 bottom-1 h-3 bg-lime sm:bottom-2 sm:h-5 dark:opacity-40" aria-hidden="true" />
       {/* The animated text is hidden from screen readers (it flickers through random
           symbols); they get the plain list of words once instead. */}
       <span className="relative" aria-hidden="true">

@@ -14,7 +14,7 @@ interface ButtonProps {
 
 const variants: Record<Variant, string> = {
   solid: "bg-ink text-paper hover:bg-volt",
-  outline: "border border-ink hover:bg-lime",
+  outline: "border border-ink hover:bg-lime hover:text-night",
   accent: "bg-volt text-white hover:bg-ink",
 };
 

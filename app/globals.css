@@ -9,6 +9,27 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Theme colours as RGB triplets, used by tailwind.config.ts as rgb(var(--x) / alpha).
+   * Light mode is the default; the .dark class on <html> switches to the dark palette.
+   */
+  :root {
+    --paper: 242 243 239; /* #F2F3EF */
+    --panel: 255 255 255; /* #FFFFFF */
+    --ink: 11 13 14; /* #0B0D0E */
+    --dim: 94 100 107; /* #5E646B */
+    --rule: 217 220 214; /* #D9DCD6 */
+    color-scheme: light;
+  }
+  .dark {
+    --paper: 14 16 18; /* #0E1012 */
+    --panel: 21 24 27; /* #15181B */
+    --ink: 232 234 229; /* #E8EAE5 */
+    --dim: 154 160 166; /* #9AA0A6 */
+    --rule: 42 46 51; /* #2A2E33 */
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -16,7 +37,7 @@
     @apply bg-paper font-sans text-ink antialiased;
   }
   ::selection {
-    @apply bg-lime text-ink;
+    @apply bg-lime text-night;
   }
 }
 
@@ -24,8 +45,8 @@
   /* 48px engineering grid used behind the hero and contact sections */
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(11 13 14 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(11 13 14 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--ink) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--ink) / 0.06) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
@@ -39,7 +60,7 @@
 
   /* Dot pattern used inside the mock browser previews */
   .dots-bg {
-    background-image: radial-gradient(rgb(11 13 14 / 0.18) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(var(--ink) / 0.18) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 
@@ -61,7 +82,7 @@
   /* Skeleton "loading" shimmer */
   .shimmer {
     @apply animate-shimmer;
-    background: linear-gradient(90deg, rgb(11 13 14 / 0.07) 0%, rgb(11 13 14 / 0.14) 50%, rgb(11 13 14 / 0.07) 100%);
+    background: linear-gradient(90deg, rgb(var(--ink) / 0.07) 0%, rgb(var(--ink) / 0.14) 50%, rgb(var(--ink) / 0.07) 100%);
     background-size: 200% 100%;
   }
 
@@ -94,4 +115,18 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/*
+ * Dark mode: the brand blue (#2B4BFF) is too dark to read as small text on a dark
+ * background, so text that uses it switches to a lighter tint. Backgrounds keep the
+ * original blue.
+ */
+.dark .text-volt,
+.dark .hover\:text-volt:hover,
+.dark .group:hover .group-hover\:text-volt {
+  color: #8A9DFF;
+}
+.dark .hover\:border-volt:hover {
+  border-color: #8A9DFF;
 }

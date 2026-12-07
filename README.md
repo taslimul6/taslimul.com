@@ -34,8 +34,13 @@
 - **All content in one file:** edit [`data/site.ts`](data/site.ts) to update the site; no component changes needed.
 - **Animated hero:** a scrambling headline word and a terminal that types itself out.
 - **Compact project showcase:** one featured project plus a grid of smaller cards (a swipe row on mobile), each with its own illustrated mockup.
+- **Live GitHub activity:** contribution graph and latest repos, pulled from GitHub and refreshed every 6 hours.
+- **Dark mode:** follows the visitor's system setting, with a toggle in the navbar that remembers their choice.
+- **Testimonials:** a client-review section that appears as soon as you add reviews.
 - **Spam-safe email:** the address is stored encoded and only revealed when a visitor clicks.
-- **Fully static:** no server needed. Only interactive pieces ship JavaScript.
+- **SEO ready:** favicon, share image for social media, `sitemap.xml`, `robots.txt` and a custom 404 page.
+- **Analytics:** page views through Vercel Analytics.
+- **Fast:** pre-rendered pages; only interactive pieces ship JavaScript.
 - **Respects "reduce motion":** every animation turns off when the visitor's OS asks for less motion.
 
 ---
@@ -48,6 +53,7 @@
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS 3 with custom design tokens |
 | Fonts | Space Grotesk and JetBrains Mono via `next/font` (self-hosted) |
+| Analytics | [Vercel Analytics](https://vercel.com/analytics) |
 | Linting | ESLint with `next/core-web-vitals` |
 
 ---
@@ -94,6 +100,8 @@ Everything visible on the site lives in **[`data/site.ts`](data/site.ts)**. The 
 | Projects | `projects` |
 | Services | `services` |
 | Work history | `jobs` |
+| GitHub username for the activity section | `github` |
+| Client reviews | `testimonials` |
 | YouTube channel and videos | `youtube`, `videos` |
 | Contact links | `socialLinks` |
 
@@ -154,6 +162,25 @@ Save the thumbnail in `public/videos/`, then add an entry to `videos`:
 
 YouTube thumbnails can be downloaded from `https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg`.
 
+### Add a testimonial
+
+The Testimonials section stays hidden until `testimonials` has at least one review. Only add real reviews,
+copied word for word:
+
+```ts
+{
+  quote: "Delivered ahead of schedule and the site is noticeably faster.",
+  name: "Client Name",
+  role: "Founder, Company",
+  source: "Fiverr",                       // optional label
+  url: "https://www.fiverr.com/...",      // optional link to the original review
+  rating: 5,                              // optional, 1–5 stars
+}
+```
+
+Section numbers (`[01]`, `[02]`…) are assigned automatically in [`app/page.tsx`](app/page.tsx), so they
+stay in order whether or not the Testimonials section is showing.
+
 ### Change the email address
 
 The email is stored **base64-encoded** in `profile.emailEncoded`, so it never appears in the page source where
@@ -171,9 +198,16 @@ and paste the result into `emailEncoded`.
 
 ```text
 app/
-├── layout.tsx              Root HTML, fonts and SEO metadata
-├── page.tsx                Home page: lists the sections in order
-└── globals.css             Tailwind layers and CSS-only effects (grid, scan line, caret…)
+├── layout.tsx              Root HTML, fonts, SEO metadata, theme script and analytics
+├── page.tsx                Home page: lists the sections in order and numbers them
+├── globals.css             Theme colours (light/dark) and CSS-only effects
+├── not-found.tsx           Custom 404 page
+├── icon.tsx                Favicon (generated "TH" monogram)
+├── apple-icon.tsx          iPhone / iPad home-screen icon
+├── opengraph-image.tsx     Social share image (1200×630)
+├── twitter-image.tsx       Same image for X / Twitter
+├── sitemap.ts              /sitemap.xml
+└── robots.ts               /robots.txt
 
 components/
 ├── layout/                 Shared site chrome
@@ -181,14 +215,17 @@ components/
 │   ├── Navbar.tsx            Sticky navigation
 │   ├── Logo.tsx              "TH" monogram and wordmark
 │   ├── LiveClock.tsx         Ticking clock (client)
+│   ├── ThemeToggle.tsx       Light / dark switch (client)
 │   └── Footer.tsx
 ├── sections/               One component per page section
 │   ├── hero/                 Hero, ScrambleText and Terminal animations
 │   ├── projects/             Projects grid, featured and compact cards
 │   ├── StackMarquee.tsx      Infinite tech-stack ticker
 │   ├── Metrics.tsx           Count-up numbers
+│   ├── GitHub.tsx            Live contribution graph and latest repos
 │   ├── Services.tsx
 │   ├── Experience.tsx        Work history styled as `git log`
+│   ├── Testimonials.tsx      Client reviews (hidden while empty)
 │   ├── YouTube.tsx
 │   ├── Contact.tsx
 │   └── RevealEmail.tsx       Click-to-reveal email button (client)
@@ -212,7 +249,9 @@ hooks/
 └── useReducedMotion.ts     Detects the OS "reduce motion" setting
 
 lib/
-└── cn.ts                   `cn()` class joiner and `isRealLink()` helper
+├── cn.ts                   `cn()` class joiner and `isRealLink()` helper
+├── github.ts               Fetches GitHub profile, repos and contributions
+└── theme.ts                Tiny script that applies the saved theme before the page paints
 
 public/
 ├── images/                 Profile photo
@@ -221,7 +260,7 @@ public/
 
 **Server vs client components:** everything renders on the server by default, so most of the page ships no
 JavaScript. Only components that need the browser are marked `"use client"`: `Reveal`, `CountUp`, `LiveClock`,
-`ScrambleText`, `Terminal`, `RevealEmail` and the two hooks.
+`ScrambleText`, `Terminal`, `RevealEmail`, `ThemeToggle` and the two hooks.
 
 ---
 
@@ -231,13 +270,23 @@ Colours, fonts and animations are defined once in [`tailwind.config.ts`](tailwin
 use these token names (for example `bg-volt`, `text-dim`), never raw hex values, so changing a colour there
 updates the whole site.
 
+**Theme colours** change between light and dark mode. Their values are CSS variables in
+[`app/globals.css`](app/globals.css) (`:root` for light, `.dark` for dark):
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `paper` | `#F2F3EF` | `#0E1012` | Page background |
+| `panel` | `#FFFFFF` | `#15181B` | Cards and raised surfaces |
+| `ink` | `#0B0D0E` | `#E8EAE5` | Text and inverted elements |
+| `dim` | `#5E646B` | `#9AA0A6` | Secondary text |
+| `rule` | `#D9DCD6` | `#2A2E33` | Hairline borders |
+
+**Fixed colours** look the same in both themes:
+
 | Token | Value | Used for |
 | --- | --- | --- |
-| `paper` | `#F2F3EF` | Page background |
-| `panel` | `#FFFFFF` | Cards and raised surfaces |
-| `ink` | `#0B0D0E` | Text and dark sections |
-| `dim` | `#5E646B` | Secondary text |
-| `rule` | `#D9DCD6` | Hairline borders |
+| `night` | `#0B0D0E` | Always-dark bands (status bar, ticker, services, footer) |
+| `chalk` | `#F2F3EF` | Text on those bands |
 | `volt` | `#2B4BFF` | Primary accent (electric blue) |
 | `lime` | `#C6F432` | Highlight accent |
 | `term` | `#0F1214` | Terminal and video backgrounds |
@@ -260,9 +309,14 @@ updates the whole site.
 
 ## Deployment
 
-The site is fully static and deploys anywhere. The simplest option is [Vercel](https://vercel.com/new):
-import this repository, keep the **Next.js** framework preset, and deploy. Every push to `main` then
-redeploys the site automatically.
+The simplest option is [Vercel](https://vercel.com/new): import this repository, keep the **Next.js**
+framework preset, and deploy. Every push to `main` then redeploys the site automatically.
+
+After the first deploy:
+
+- **Analytics:** open the project in Vercel → **Analytics** → **Enable**. Page views start appearing after that.
+- **GitHub data (optional):** the activity section works without any setup. If you ever hit GitHub's rate
+  limit, add a `GITHUB_TOKEN` environment variable (a token with no scopes is enough).
 
 If you move to a different domain, update `metadataBase` in [`app/layout.tsx`](app/layout.tsx).
 

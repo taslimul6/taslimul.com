@@ -90,3 +90,18 @@ export interface TerminalLine {
   kind: "command" | "output" | "success";
   text: string;
 }
+
+/** A client review shown in the Testimonials section. */
+export interface Testimonial {
+  /** The review text, in the client's own words */
+  quote: string;
+  name: string;
+  /** e.g. "Founder, Acme" or "Fiverr client" */
+  role: string;
+  /** Where the review came from, shown as a small label, e.g. "Fiverr" */
+  source?: string;
+  /** Optional link to the original review */
+  url?: string;
+  /** Optional star rating, 1–5 */
+  rating?: number;
+}

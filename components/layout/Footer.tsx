@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-ink font-mono text-[11px] text-paper/60">
+    <footer className="bg-night font-mono text-[11px] text-chalk/60">
       <Container className="flex flex-col justify-between gap-2 py-6 sm:flex-row">
         <span>
           © {year} {profile.name.toUpperCase()}

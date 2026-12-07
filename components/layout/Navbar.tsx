@@ -1,6 +1,7 @@
 import { navLinks } from "@/data/site";
 import { Button, Container } from "@/components/ui";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * Sticky top navigation.
@@ -23,9 +24,12 @@ export function Navbar() {
           ))}
         </ul>
 
-        <Button href="#contact" variant="accent" className="px-4 py-2 text-[13px]">
-          ./hire_me →
-        </Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button href="#contact" variant="accent" className="px-4 py-2 text-[13px]">
+            ./hire_me →
+          </Button>
+        </div>
       </Container>
     </header>
   );

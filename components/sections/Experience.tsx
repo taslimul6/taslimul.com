@@ -23,12 +23,12 @@ function Commit({ job }: { job: Job }) {
 }
 
 /** Work history styled as `git log` output. */
-export function Experience() {
+export function Experience({ index = "03" }: { index?: string }) {
   return (
     <section id="experience" className="scroll-mt-16">
       <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
         <Reveal>
-          <p className="mb-3 font-mono text-xs text-volt">[03] — /experience</p>
+          <p className="mb-3 font-mono text-xs text-volt">[{index}] — /experience</p>
           <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">Commit history</h2>
           <p className="mt-4 max-w-sm text-dim">
             Agency work, freelance and open source.

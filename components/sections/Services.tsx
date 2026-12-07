@@ -15,12 +15,12 @@ function ServiceCard({ service, delay }: { service: Service; delay: number }) {
 }
 
 /** Dark section listing services as "modules". */
-export function Services() {
+export function Services({ index = "02" }: { index?: string }) {
   return (
-    <section id="services" className="relative scroll-mt-16 overflow-hidden bg-ink text-paper">
+    <section id="services" className="relative scroll-mt-16 overflow-hidden bg-night text-chalk">
       <div className="grid-bg-light absolute inset-0" aria-hidden="true" />
       <Container className="relative py-20 sm:py-28">
-        <SectionHeader index="02" path="services" title="Modules you can plug into your business." dark className="mb-14" titleClassName="max-w-2xl" />
+        <SectionHeader index={index} path="services" title="Modules you can plug into your business." dark className="mb-14" titleClassName="max-w-2xl" />
 
         {/* top/left border on the wrapper + right/bottom on each tile = a clean 1px grid */}
         <div className="grid border-l border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">

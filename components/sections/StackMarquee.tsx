@@ -21,7 +21,7 @@ function Track({ hidden }: { hidden?: boolean }) {
  */
 export function StackMarquee() {
   return (
-    <section className="group overflow-hidden border-b border-ink bg-ink text-paper" aria-label="Tech stack">
+    <section className="group overflow-hidden border-b border-night bg-night text-chalk" aria-label="Tech stack">
       <div className="flex w-max animate-marquee py-4 font-mono text-sm group-hover:[animation-play-state:paused]">
         <Track />
         <Track hidden />

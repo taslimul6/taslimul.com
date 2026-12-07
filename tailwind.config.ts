@@ -7,16 +7,24 @@ import type { Config } from "tailwindcss";
  * these token names (e.g. `bg-volt`, `text-dim`), never raw hex values.
  */
 const config: Config = {
+  // Dark mode is switched by adding the `dark` class to <html> (see ThemeToggle).
+  darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
+        // Theme-aware colours: the values are CSS variables (RGB) defined in app/globals.css
+        // for light mode (:root) and dark mode (.dark), so one class works in both themes.
         // Named "paper", not "base": `text-base` is already Tailwind's 16px font-size class.
-        paper: "#F2F3EF", // page background (warm light grey)
-        panel: "#FFFFFF", // cards and raised surfaces
-        ink: "#0B0D0E", // primary text + dark sections
-        dim: "#5E646B", // secondary text
-        rule: "#D9DCD6", // hairline borders
+        paper: "rgb(var(--paper) / <alpha-value>)", // page background
+        panel: "rgb(var(--panel) / <alpha-value>)", // cards and raised surfaces
+        ink: "rgb(var(--ink) / <alpha-value>)", // primary text + inverse elements
+        dim: "rgb(var(--dim) / <alpha-value>)", // secondary text
+        rule: "rgb(var(--rule) / <alpha-value>)", // hairline borders
+
+        // Fixed colours: identical in both themes.
+        night: "#0B0D0E", // always-dark bands (status bar, ticker, services, footer)
+        chalk: "#F2F3EF", // text on always-dark bands
         volt: "#2B4BFF", // primary brand accent (electric blue)
         lime: "#C6F432", // highlight accent (signal lime)
         term: "#0F1214", // terminal / video thumbnail background
