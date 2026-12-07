@@ -40,13 +40,13 @@ export const profile = {
 };
 
 /**
- * Intro video shown right under the hero.
- * The file is a web-compressed copy kept in public/videos (the original is on Google Drive).
+ * Intro video shown right under the hero, played from YouTube.
+ * To change the video, paste the id from its link: youtube.com/watch?v=<THIS PART>
  */
 export const introVideo = {
   title: "Meet the dev behind the code.",
   description: "A one-minute hello: who I am, how I work, and what I can build for you.",
-  src: "/videos/intro.mp4",
+  youtubeId: "13PKVyR80rI",
   poster: "/images/intro-poster.jpg",
   duration: "1:20",
 };

@@ -15,12 +15,12 @@ export function Intro() {
           <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{introVideo.title}</h2>
           <p className="mt-5 max-w-sm leading-relaxed text-dim">{introVideo.description}</p>
           <p className="mt-6 font-mono text-xs text-dim">
-            duration: {introVideo.duration} · 1080p
+            duration: {introVideo.duration}
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <IntroPlayer src={introVideo.src} poster={introVideo.poster} duration={introVideo.duration} />
+          <IntroPlayer youtubeId={introVideo.youtubeId} poster={introVideo.poster} duration={introVideo.duration} />
         </Reveal>
       </Container>
     </section>

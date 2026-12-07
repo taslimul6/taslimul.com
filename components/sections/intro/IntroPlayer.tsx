@@ -5,31 +5,34 @@ import { useState } from "react";
 import { Tag } from "@/components/ui";
 
 interface IntroPlayerProps {
-  src: string;
+  /** YouTube video id, e.g. "13PKVyR80rI" from youtube.com/watch?v=13PKVyR80rI */
+  youtubeId: string;
   poster: string;
   duration: string;
 }
 
 /**
- * Click-to-play video. Until clicked it shows a designed thumbnail and loads nothing,
- * so the video file costs no bandwidth for visitors who never press play.
+ * Click-to-play YouTube video. Until clicked it shows a designed thumbnail and loads nothing
+ * from YouTube, so the heavy player never slows the page for visitors who don't press play.
+ * The click itself starts playback (autoplay=1), so it takes one press, not two.
  *
  * The poster is a square headshot on a navy backdrop: it sits on the right of the 16:9 frame
  * and the frame is filled with the same navy, so the photo blends into a wide thumbnail.
  */
-export function IntroPlayer({ src, poster, duration }: IntroPlayerProps) {
+export function IntroPlayer({ youtubeId, poster, duration }: IntroPlayerProps) {
   const [playing, setPlaying] = useState(false);
 
   return (
     <div className="relative aspect-video overflow-hidden border border-ink bg-navy">
       {playing ? (
-        <video
-          src={src}
-          poster={poster}
-          controls
-          autoPlay
-          playsInline
-          className="absolute inset-0 h-full w-full bg-black object-contain"
+        <iframe
+          // youtube-nocookie: no tracking cookies until the visitor actually plays
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`}
+          title="Intro video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="absolute inset-0 h-full w-full bg-black"
         />
       ) : (
         <button
